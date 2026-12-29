@@ -1,0 +1,29 @@
+{
+  "name": "medvision-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/preview-next.mjs",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@cornerstonejs/core": "^5.29.8",
+    "dicom-parser": "latest",
+    "lucide-react": "latest",
+    "next": "16.5.1",
+    "nifti-reader-js": "latest",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "latest",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

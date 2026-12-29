@@ -1,0 +1,25 @@
+export type Role='Super Admin'|'Clinic Owner'|'Clinic Administrator'|'Doctor / Radiologist'|'Patient';
+export type Patient={id:string;name:string;dob:string;gender:string;email:string;phone:string;clinic:string;exams:number;last:string;initials:string};
+export type Study={id:string;patientId:string;patient:string;modality:string;type:string;date:string;status:'Ready for review'|'Reviewed'|'Pending analysis'|'Draft';clinic:string;fileNames:string[];sequence:string;comments?:string;synthetic:boolean};
+export type Clinic={id:string;name:string;location:string;plan:string;users:number;status:string};
+export const clinics:Clinic[]=[{id:'c1',name:'Central Medical Clinic',location:'Tashkent, Uzbekistan',plan:'Professional',users:12,status:'Active'},{id:'c2',name:'Northstar Imaging Center',location:'Samarkand, Uzbekistan',plan:'Standard',users:8,status:'Active'},{id:'c3',name:'Atlas Health Partners',location:'Bukhara, Uzbekistan',plan:'Trial',users:4,status:'Trial'}];
+export const seedPatients:Patient[]=[
+{id:'PT-10482',name:'Sarah Mitchell',dob:'1983-05-14',gender:'Female',email:'sarah.mitchell@example.test',phone:'+998 00 000 0101',clinic:'c1',exams:3,last:'Dec 23, 2026',initials:'SM'},
+{id:'PT-10481',name:'James Wilson',dob:'1971-09-22',gender:'Male',email:'james.wilson@example.test',phone:'+998 00 000 0102',clinic:'c1',exams:2,last:'Dec 23, 2026',initials:'JW'},
+{id:'PT-10479',name:'Elena Brooks',dob:'1992-03-18',gender:'Female',email:'elena.brooks@example.test',phone:'+998 00 000 0103',clinic:'c1',exams:1,last:'Dec 22, 2026',initials:'EB'},
+{id:'PT-10476',name:'Daniel Chen',dob:'1968-11-07',gender:'Male',email:'daniel.chen@example.test',phone:'+998 00 000 0104',clinic:'c1',exams:4,last:'Dec 20, 2026',initials:'DC'},
+{id:'PT-10474',name:'Maya Patel',dob:'1989-07-29',gender:'Female',email:'maya.patel@example.test',phone:'+998 00 000 0105',clinic:'c1',exams:2,last:'Dec 19, 2026',initials:'MP'},
+{id:'PT-10472',name:'Oliver Reed',dob:'1964-01-08',gender:'Male',email:'oliver.reed@example.test',phone:'+998 00 000 0106',clinic:'c2',exams:2,last:'Dec 18, 2026',initials:'OR'},
+{id:'PT-10471',name:'Amelia Hart',dob:'1990-08-19',gender:'Female',email:'amelia.hart@example.test',phone:'+998 00 000 0107',clinic:'c3',exams:1,last:'Dec 17, 2026',initials:'AH'}];
+export const seedStudies:Study[]=[
+{id:'MR-2026-0482',patientId:'PT-10482',patient:'Sarah Mitchell',modality:'MRI',type:'Brain MRI without contrast',date:'Dec 23, 2026',status:'Ready for review',clinic:'c1',fileNames:['demo-brain-series'],sequence:'T2-weighted · synthetic reference',synthetic:true},
+{id:'MR-2026-0481',patientId:'PT-10481',patient:'James Wilson',modality:'MRI',type:'Brain MRI with contrast',date:'Dec 23, 2026',status:'Reviewed',clinic:'c1',fileNames:['demo-brain-series'],sequence:'T1-weighted · synthetic reference',synthetic:true,comments:'Demo report reviewed for workflow demonstration only.'},
+{id:'MR-2026-0479',patientId:'PT-10479',patient:'Elena Brooks',modality:'MRI',type:'Brain MRI without contrast',date:'Dec 22, 2026',status:'Pending analysis',clinic:'c1',fileNames:['demo-brain-series'],sequence:'FLAIR · synthetic reference',synthetic:true},
+{id:'MR-2026-0476',patientId:'PT-10476',patient:'Daniel Chen',modality:'MRI',type:'Brain MRI without contrast',date:'Dec 20, 2026',status:'Reviewed',clinic:'c1',fileNames:['demo-brain-series'],sequence:'T2-weighted · synthetic reference',synthetic:true},
+{id:'MR-2026-0474',patientId:'PT-10474',patient:'Maya Patel',modality:'MRI',type:'Brain MRI with contrast',date:'Dec 19, 2026',status:'Draft',clinic:'c1',fileNames:['demo-brain-series'],sequence:'T1-weighted · synthetic reference',synthetic:true},
+{id:'MR-2026-0472',patientId:'PT-10472',patient:'Oliver Reed',modality:'MRI',type:'Brain MRI without contrast',date:'Dec 18, 2026',status:'Ready for review',clinic:'c2',fileNames:['demo-brain-series'],sequence:'Synthetic reference',synthetic:true},
+{id:'MR-2026-0471',patientId:'PT-10471',patient:'Amelia Hart',modality:'MRI',type:'Brain MRI without contrast',date:'Dec 17, 2026',status:'Pending analysis',clinic:'c3',fileNames:['demo-brain-series'],sequence:'Synthetic reference',synthetic:true}];
+export const staffSeed=[{name:'Dr. Alexandra Morgan',email:'alex.morgan@example.test',role:'Doctor / Radiologist',status:'Active',initials:'AM'},{name:'Dr. Benjamin Lee',email:'ben.lee@example.test',role:'Doctor / Radiologist',status:'Active',initials:'BL'},{name:'Sophia Carter',email:'sophia.carter@example.test',role:'Clinic Administrator',status:'Active',initials:'SC'},{name:'Dr. Noah Williams',email:'noah.williams@example.test',role:'Doctor / Radiologist',status:'Active',initials:'NW'}];
+export const dateToday=()=>new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+export const initials=(name:string)=>name.trim().split(/\s+/).slice(0,2).map(s=>s[0]?.toUpperCase()).join('');
+export const age=(dob:string)=>{const d=new Date(dob);const now=new Date();let n=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))n--;return n};
